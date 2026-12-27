@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   VEYRA — AI-Powered Personal Beauty Ecosystem
+   Palette: Warm Ivory · Soft Blush · Dusty Rose · Deep Plum · Muted Mauve · Champagne
+   --------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --veyra-ivory: #faf7f2;
+  --veyra-alabaster: #ffffff;
+  --veyra-blush: #f3e4e3;
+  --veyra-rose: #c58f91;
+  --veyra-rose-hover: #ae7678;
+  --veyra-rose-light: #e2c0c1;
+  --veyra-rose-veil: #f7eceb;
+
+  --veyra-plum: #432c3d;
+  --veyra-plum-deep: #2f1e2b;
+  --veyra-plum-soft: #593d52;
+  --veyra-mauve: #a98291;
+
+  --veyra-champagne: #e8dccb;
+  --veyra-champagne-soft: #f2ebe1;
+  --veyra-sand: #d8c8b6;
+  --veyra-charcoal: #29252a;
+  --veyra-umber: #685e64;
+  --veyra-soft-grey: #f0eeed;
+
+  --veyra-sage: #3f614d;
+  --veyra-sage-soft: #e9f1ec;
+  --veyra-amber: #8a5d28;
+  --veyra-amber-soft: #f8efe0;
+  --veyra-crimson: #9a333f;
+  --veyra-crimson-soft: #f9e9eb;
+
+  --background: var(--veyra-ivory);
+  --foreground: var(--veyra-charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ivory: var(--veyra-ivory);
+  --color-alabaster: var(--veyra-alabaster);
+  --color-blush: var(--veyra-blush);
+  --color-rose: var(--veyra-rose);
+  --color-rose-hover: var(--veyra-rose-hover);
+  --color-rose-light: var(--veyra-rose-light);
+  --color-rose-veil: var(--veyra-rose-veil);
+
+  --color-plum: var(--veyra-plum);
+  --color-plum-deep: var(--veyra-plum-deep);
+  --color-plum-soft: var(--veyra-plum-soft);
+  --color-mauve: var(--veyra-mauve);
+
+  --color-champagne: var(--veyra-champagne);
+  --color-champagne-soft: var(--veyra-champagne-soft);
+  --color-sand: var(--veyra-sand);
+  --color-charcoal: var(--veyra-charcoal);
+  --color-umber: var(--veyra-umber);
+  --color-soft-grey: var(--veyra-soft-grey);
+
+  --color-sage: var(--veyra-sage);
+  --color-sage-soft: var(--veyra-sage-soft);
+  --color-amber: var(--veyra-amber);
+  --color-amber-soft: var(--veyra-amber-soft);
+  --color-crimson: var(--veyra-crimson);
+  --color-crimson-soft: var(--veyra-crimson-soft);
+
+  /* Seamless aliases for existing components */
+  --color-espresso: var(--veyra-plum-deep);
+  --color-espresso-soft: var(--veyra-plum);
+  --color-burgundy: var(--veyra-plum);
+  --color-burgundy-deep: var(--veyra-plum-deep);
+  --color-burgundy-soft: var(--veyra-plum-soft);
+  --color-cream: var(--veyra-ivory);
+  --color-beige: var(--veyra-champagne-soft);
+  --color-stone: var(--veyra-sand);
+  --color-rose-soft: var(--veyra-rose-veil);
+  --color-cocoa: var(--veyra-charcoal);
+  --color-taupe: var(--veyra-umber);
+  --color-berry: var(--veyra-crimson);
+  --color-berry-soft: var(--veyra-crimson-soft);
+
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--veyra-ivory);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--veyra-ivory);
+  color: var(--veyra-charcoal);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+::selection {
+  background-color: var(--veyra-plum);
+  color: var(--veyra-ivory);
+}
+
+.font-display {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.label-caps {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--veyra-rose);
+  outline-offset: 2px;
+}
+
+@keyframes veyra-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes veyra-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes veyra-scale-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in { animation: veyra-fade-in 0.35s ease-out both; }
+.animate-fade-up { animation: veyra-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-scale-in { animation: veyra-scale-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in, .animate-fade-up, .animate-scale-in { animation: none; }
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--veyra-ivory); }
+::-webkit-scrollbar-thumb { background: var(--veyra-sand); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--veyra-mauve); }
